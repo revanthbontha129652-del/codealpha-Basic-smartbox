@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat | SmartBot – Customer Support Assistant</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/smartbot-logo.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="chat-body">
+    <div class="chat-app" id="chat-app">
+        <!-- Mobile Backdrop -->
+        <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+        <!-- Dark Navy Sidebar -->
+        <aside class="chat-sidebar" id="chat-sidebar" aria-label="Conversation Sidebar">
+            <div class="sidebar-top">
+                <a href="{{ url_for('home') }}" class="sidebar-brand">
+                    <img src="{{ url_for('static', filename='images/smartbot-logo.svg') }}" alt="SmartBot logo" class="brand-icon">
+                    <span class="brand-text">
+                        <span class="brand-name sidebar-brand-name">SmartBot</span>
+                        <span class="brand-sub sidebar-brand-sub">Support Desk</span>
+                    </span>
+                </a>
+                <button type="button" class="sidebar-close-btn" id="sidebar-close-btn" aria-label="Close sidebar">
+                    &times;
+                </button>
+            </div>
+
+            <div class="sidebar-actions">
+                <button type="button" class="btn-sidebar-clear" id="sidebar-clear-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                        <path d="M10 11v6"></path>
+                        <path d="M14 11v6"></path>
+                    </svg>
+                    <span>Clear Conversation</span>
+                </button>
+            </div>
+
+            <div class="sidebar-history-header">
+                <span>Chat History</span>
+                <span class="history-count-badge" id="history-count">{{ history|length }}</span>
+            </div>
+
+            <div class="sidebar-history-list" id="history-list" aria-live="polite">
+                {% if history %}
+                    {% for item in history %}
+                        <button type="button" class="history-item" data-history-id="{{ item.id }}">
+                            <span class="history-item-title">{{ item.user_message }}</span>
+                            <span class="history-item-meta">{{ item.timestamp }}</span>
+                        </button>
+                    {% endfor %}
+                {% else %}
+                    <div class="history-empty" id="history-empty">
+                        No saved conversations yet. Send a message to begin.
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="sidebar-footer">
+                <a href="{{ url_for('home') }}" class="sidebar-nav-link">Home</a>
+                <a href="{{ url_for('about') }}" class="sidebar-nav-link">About</a>
+            </div>
+        </aside>
+
+        <!-- Main Light Chat Workspace -->
+        <div class="chat-main">
+            <header class="chat-header">
+                <div class="chat-header-left">
+                    <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open chat history sidebar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                    <div class="assistant-identity">
+                        <img src="{{ url_for('static', filename='images/bot-avatar.svg') }}" alt="SmartBot avatar" class="assistant-avatar">
+                        <div>
+                            <h1 class="assistant-title">SmartBot</h1>
+                            <p class="assistant-status">
+                                <span class="status-dot" aria-hidden="true"></span>
+                                Online &middot; Rule-Based Customer Support
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-header-right">
+                    <a href="{{ url_for('home') }}" class="header-link">Home</a>
+                    <a href="{{ url_for('about') }}" class="header-link">About</a>
+                    <button type="button" class="btn btn-secondary btn-sm" id="header-clear-btn">
+                        Clear Chat
+                    </button>
+                </div>
+            </header>
+
+            <!-- Scrollable Messages Container -->
+            <main class="chat-messages" id="chat-messages" aria-live="polite">
+                <!-- Welcome Message -->
+                <div class="message-row bot-row welcome-row">
+                    <img src="{{ url_for('static', filename='images/bot-avatar.svg') }}" alt="SmartBot" class="msg-avatar">
+                    <div class="message-content">
+                        <div class="message-bubble bot-bubble">
+                            <p>{{ welcome_message }}</p>
+                        </div>
+                        <div class="quick-prompts" aria-label="Quick prompt suggestions">
+                            <button type="button" class="prompt-chip" data-prompt="Hello">Hello</button>
+                            <button type="button" class="prompt-chip" data-prompt="How are you">How are you</button>
+                            <button type="button" class="prompt-chip" data-prompt="What is your name">What is your name</button>
+                            <button type="button" class="prompt-chip" data-prompt="Help">Help</button>
+                            <button type="button" class="prompt-chip" data-prompt="What services do you provide">What services do you provide</button>
+                            <button type="button" class="prompt-chip" data-prompt="Thank you">Thank you</button>
+                            <button type="button" class="prompt-chip" data-prompt="Bye">Bye</button>
+                        </div>
+                        <span class="message-time">Welcome</span>
+                    </div>
+                </div>
+
+                <!-- Persisted SQLite Chat History -->
+                {% for item in history %}
+                    <div class="message-pair" data-record-id="{{ item.id }}">
+                        <div class="message-row user-row">
+                            <div class="message-content user-content">
+                                <div class="message-bubble user-bubble">
+                                    <p>{{ item.user_message }}</p>
+                                </div>
+                                <span class="message-time">{{ item.timestamp }}</span>
+                            </div>
+                        </div>
+                        <div class="message-row bot-row">
+                            <img src="{{ url_for('static', filename='images/bot-avatar.svg') }}" alt="SmartBot" class="msg-avatar">
+                            <div class="message-content">
+                                <div class="message-bubble bot-bubble">
+                                    <p>{{ item.bot_response }}</p>
+                                </div>
+                                <span class="message-time">{{ item.timestamp }}</span>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+
+                <!-- Typing Indicator -->
+                <div class="message-row bot-row typing-row hidden" id="typing-indicator" aria-hidden="true">
+                    <img src="{{ url_for('static', filename='images/bot-avatar.svg') }}" alt="SmartBot" class="msg-avatar">
+                    <div class="message-content">
+                        <div class="message-bubble bot-bubble typing-bubble">
+                            <span class="typing-dot"></span>
+                            <span class="typing-dot"></span>
+                            <span class="typing-dot"></span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Input Composer -->
+            <footer class="chat-composer">
+                <div class="chat-error-banner hidden" id="chat-error" role="alert"></div>
+                <form class="composer-form" id="chat-form" novalidate>
+                    <label for="message-input" class="sr-only">Type your message</label>
+                    <input
+                        type="text"
+                        id="message-input"
+                        name="message"
+                        class="composer-input"
+                        placeholder="Type your message here (e.g., Hello, Help, What services do you provide)..."
+                        autocomplete="off"
+                        maxlength="1000"
+                    >
+                    <button type="submit" class="btn btn-primary send-btn" id="send-btn">
+                        <span>Send</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </form>
+            </footer>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBot – Customer Support Assistant</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/smartbot-logo.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="page-body">
+    <!-- Top Navigation Bar -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="{{ url_for('home') }}" class="brand">
+                <img src="{{ url_for('static', filename='images/smartbot-logo.svg') }}" alt="SmartBot logo" class="brand-icon">
+                <span class="brand-text">
+                    <span class="brand-name">SmartBot</span>
+                    <span class="brand-sub">Support Assistant</span>
+                </span>
+            </a>
+
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+
+            <nav class="site-nav" id="site-nav" aria-label="Main Navigation">
+                <a href="{{ url_for('home') }}" class="nav-link active">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="{{ url_for('about') }}" class="nav-link">About</a>
+                <a href="{{ url_for('chat') }}" class="btn btn-primary btn-sm">Start Chatting</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <span class="pill-badge">Customer Support Platform</span>
+                    <h1 class="hero-title">Your Smart Customer Support Assistant</h1>
+                    <p class="hero-description">
+                        Deliver fast, consistent, and reliable answers to customer inquiries 24/7.
+                        SmartBot combines a clean SaaS support desk experience with rule-based
+                        precision and automatic SQLite conversation logging.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="{{ url_for('chat') }}" class="btn btn-primary btn-lg">Start Chatting</a>
+                        <a href="#features" class="btn btn-secondary btn-lg">Explore Features</a>
+                    </div>
+                    <div class="hero-metrics">
+                        <div class="metric-item">
+                            <span class="metric-value">Instant</span>
+                            <span class="metric-label">Rule-based replies</span>
+                        </div>
+                        <div class="metric-divider" aria-hidden="true"></div>
+                        <div class="metric-item">
+                            <span class="metric-value">SQLite</span>
+                            <span class="metric-label">Persistent history</span>
+                        </div>
+                        <div class="metric-divider" aria-hidden="true"></div>
+                        <div class="metric-item">
+                            <span class="metric-value">Zero API</span>
+                            <span class="metric-label">100% self-hosted</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Minimal Product Preview Card -->
+                <div class="hero-preview" aria-label="SmartBot Chat Preview">
+                    <div class="preview-window">
+                        <div class="preview-sidebar" aria-hidden="true">
+                            <div class="preview-sidebar-head">
+                                <span class="preview-dot"></span>
+                                <span>SmartBot Desk</span>
+                            </div>
+                            <div class="preview-nav-item active">Active Session</div>
+                            <div class="preview-nav-item">History Log</div>
+                            <div class="preview-nav-item">Quick Intents</div>
+                        </div>
+                        <div class="preview-chat">
+                            <div class="preview-chat-header">
+                                <div class="preview-agent">
+                                    <img src="{{ url_for('static', filename='images/bot-avatar.svg') }}" alt="" class="preview-avatar">
+                                    <div>
+                                        <div class="preview-agent-name">SmartBot</div>
+                                        <div class="preview-agent-status">Online now</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="preview-messages">
+                                <div class="preview-bubble bot">
+                                    Hi! Welcome to SmartBot. How can I help you?
+                                </div>
+                                <div class="preview-bubble user">
+                                    What services do you provide?
+                                </div>
+                                <div class="preview-bubble bot">
+                                    I can answer basic questions and assist you with general information.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">Capabilities</span>
+                    <h2 class="section-title">Built for Reliable Customer Conversations</h2>
+                    <p class="section-subtitle">
+                        Every component is engineered for clarity, responsiveness, and dependable local persistence.
+                    </p>
+                </div>
+
+                <div class="features-grid">
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Rule-Based Accuracy</h3>
+                        <p class="feature-text">
+                            Case-insensitive Python conditional matching ensures predictable, accurate responses without external API dependencies.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">SQLite History Storage</h3>
+                        <p class="feature-text">
+                            Every message exchange and timestamp is stored securely using parameterized SQLite queries and displayed in the sidebar.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                                <path d="M9 3v18"></path>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Clean SaaS Workspace</h3>
+                        <p class="feature-text">
+                            Distraction-free light workspace paired with a dark navy navigation sidebar, typing indicators, and instant clear controls.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Responsive Across Devices</h3>
+                        <p class="feature-text">
+                            Adapts smoothly from desktop support desks to mobile screens with a collapsible sidebar drawer and touch-friendly controls.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Preview Section -->
+        <section class="about-preview-section">
+            <div class="container about-preview-card">
+                <div class="about-preview-copy">
+                    <span class="section-eyebrow">About SmartBot</span>
+                    <h2 class="section-title">Designed for the CodeAlpha Python Programming Internship</h2>
+                    <p class="about-preview-text">
+                        SmartBot demonstrates a complete full-stack Python Flask architecture with modular separation
+                        across routing, rule-based NLP logic, SQLite persistence, and a modern vanilla JavaScript frontend.
+                    </p>
+                    <div class="about-preview-actions">
+                        <a href="{{ url_for('chat') }}" class="btn btn-primary">Open Support Chat</a>
+                        <a href="{{ url_for('about') }}" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+                <div class="about-preview-meta">
+                    <div class="meta-row">
+                        <span class="meta-label">Backend</span>
+                        <span class="meta-value">Python 3 + Flask</span>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-label">Database</span>
+                        <span class="meta-value">SQLite3 (chat_history)</span>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-label">Frontend</span>
+                        <span class="meta-value">HTML5, CSS3, Vanilla JS</span>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-label">Architecture</span>
+                        <span class="meta-value">Rule-Based Engine</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img src="{{ url_for('static', filename='images/smartbot-logo.svg') }}" alt="SmartBot logo" class="brand-icon-sm">
+                <span>SmartBot – Customer Support Assistant</span>
+            </div>
+            <div class="footer-links">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('chat') }}">Chat</a>
+                <a href="{{ url_for('about') }}">About</a>
+            </div>
+            <p class="footer-copy">CodeAlpha Python Programming Internship Project</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
